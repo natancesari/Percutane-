@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percutane Orijinal - Resmi Web Sitesi | Kapıda Ödeme</title>
+    <style>
+        /* Variáveis de Cores */
+        :root {
+            --primary-orange: #f47920; 
+            --primary-hover: #e06815;
+            --blue-header: #21778c; 
+            --green-cod: #27ae60; 
+            --text-dark: #333333;
+            --bg-color: #f2f5f8;
+        }
+
+        /* Reset e Configurações Básicas */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Container Principal */
+        .presell-container {
+            max-width: 700px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Cabeçalho */
+        .header {
+            background-color: var(--blue-header);
+            color: #ffffff;
+            padding: 20px;
+            position: relative;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .header p {
+            font-size: 16px;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+
+        /* Badge de Pagamento na Entrega no Topo */
+        .top-badge-cod {
+            background-color: var(--green-cod);
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Conteúdo Principal */
+        .content {
+            padding: 30px 20px;
+        }
+        .product-name {
+            font-size: 32px;
+            color: var(--blue-header);
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        /* Área da Imagem */
+        .image-wrapper {
+            margin: 0 auto 25px auto;
+            border: 2px dashed #cccccc;
+            border-radius: 8px;
+            padding: 10px;
+            max-width: 350px;
+            background-color: #fcfcfc;
+            position: relative;
+        }
+        .product-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+        
+        /* Selo Flutuante de Pagamento na Entrega sobre a imagem */
+        .floating-cod {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            background-color: var(--green-cod);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            border: 2px solid white;
+            transform: rotate(5deg);
+        }
+
+        /* Benefícios (White Hat + COD) */
+        .benefits-list {
+            text-align: left;
+            max-width: 450px;
+            margin: 0 auto 25px auto;
+            list-style: none;
+        }
+        .benefits-list li {
+            font-size: 16px;
+            padding: 10px 0 10px 35px;
+            position: relative;
+            border-bottom: 1px solid #eeeeee;
+        }
+        .benefits-list li:last-child {
+            border-bottom: none;
+        }
+        .benefits-list li::before {
+            content: "✓";
+            color: var(--primary-orange);
+            font-weight: bold;
+            font-size: 20px;
+            position: absolute;
+            left: 5px;
+            top: 7px;
+        }
+
+        /* Seção de Preço */
+        .price-box {
+            background-color: #fff9f5;
+            border: 2px solid #ffe3d1;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px auto;
+            max-width: 450px;
+        }
+        .discount-badge {
+            background-color: #e74c3c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .old-price {
+            text-decoration: line-through;
+            color: #888888;
+            font-size: 18px;
+        }
+        .new-price {
+            font-size: 42px;
+            color: var(--text-dark);
+            font-weight: 900;
+            margin: 5px 0;
+        }
+        .currency {
+            font-size: 24px;
+        }
+        .cod-text-price {
+            color: var(--green-cod);
+            font-weight: bold;
+            font-size: 15px;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        /* Botão de Ação (CTA) */
+        .cta-button {
+            display: block;
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            background-color: var(--primary-orange);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 18px 20px;
+            border-radius: 5px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 0 #c2570d;
+            transition: all 0.2s ease;
+            animation: pulse 2s infinite;
+        }
+        .cta-button:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #c2570d;
+        }
+        .cta-subtext {
+            font-size: 12px;
+            color: #ffffff;
+            display: block;
+            margin-top: 5px;
+            font-weight: normal;
+            text-transform: none;
+        }
+
+        /* Alerta de Estoque */
+        .stock-alert {
+            font-size: 14px;
+            color: #e74c3c;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* Animação do botão */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        /* Rodapé / Disclaimers (CRÍTICO PARA O GOOGLE ADS) */
+        .footer {
+            background-color: #f8f9fa;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #777777;
+            border-top: 1px solid #dddddd;
+        }
+        .footer-links {
+            margin-bottom: 15px;
+        }
+        .footer-links a {
+            color: #555555;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        .disclaimer-text {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: justify;
+        }
+
+        /* Responsividade */
+        @media (max-width: 600px) {
+            .presell-container {
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            .header h1 { font-size: 24px; }
+            .new-price { font-size: 36px; }
+            .cta-button { font-size: 18px; padding: 15px; }
+            .floating-cod { right: 5px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presell-container">
+        
+        <!-- FAIXA DE DESTAQUE COD NO TOPO -->
+        <div class="top-badge-cod">
+            🚚 Güvenli Alışveriş: Kapıda Ödeme Seçeneği Mevcuttur! 
+        </div>
+
+        <!-- CABEÇALHO -->
+        <header class="header">
+            <h1>Resmi Web Sitesi</h1>
+            <!-- CORRIGIDO AQUI: Trocado de 'Faturalı' (Pós-pago/Faturado) para 'Güvenli' (Seguro) -->
+            <p>Orijinal ve Güvenli Ürün Garantisi</p>
+        </header>
+
+        <!-- CONTEÚDO DA PRESELL -->
+        <main class="content">
+            
+            <div class="product-name">PERCUTANE</div>
+
+            <!-- ÁREA DA IMAGEM -->
+            <div class="image-wrapper">
+                <div class="floating-cod">💵 Kapıda Öde!</div>
+                <!-- COLOQUE O LINK DA SUA IMAGEM NO LUGAR DE 'sua-imagem-aqui.jpg' -->
+                <img src="produto percutane.png" alt="Percutane Orijinal Kutu" class="product-image" onerror="this.onerror=null; this.src='https://via.placeholder.com/350x300?text=Percutane+Resmi+G%C3%B6rseli';">
+            </div>
+
+            <!-- BENEFÍCIOS -->
+            <ul class="benefits-list">
+                <li><strong>Kapıda Ödeme Güvencesi:</strong> Sadece ürünü teslim aldığınızda ödeme yapın. Ön ödeme yok!</li>
+                <li>Günlük konforunuzu desteklemek için özel formül.</li> 
+                <!-- CORRIGIDO AQUI: Trocado de 'Faturalı' para 'Güvenli' -->
+                <li>%100 Orijinal, kapalı kutu ve güvenli gönderim.</li> 
+            </ul>
+
+            <!-- SEÇÃO DE PREÇO -->
+            <div class="price-box">
+                <div class="discount-badge">Sınırlı Süreli %50 İNDİRİM</div>
+                <div class="old-price">Eski Fiyat: 1.798 TRY</div>
+                <div class="new-price">899 <span class="currency">TRY</span></div>
+                <p style="font-size: 13px; color: #666; margin-top: 5px;">*KDV Dahil fiyattır.</p>
+                
+                <div class="cod-text-price">
+                    ✓ Kargo geldiğinde kapıda nakit ödeyin
+                </div>
+            </div>
+
+            <!-- BOTÃO DE AÇÃO -->
+            <a href="https://6bacr.doctorekiw.com/l" class="cta-button" rel="nofollow">
+                KAPIDA ÖDEME İLE SİPARİŞ VER
+                <span class="cta-subtext">(Ürünü teslim almadan para ödemezsiniz)</span>
+            </a>
+
+            <div class="stock-alert">
+                ⚠️ Dikkat: Kampanya stoklarla sınırlıdır.
+            </div>
+
+        </main>
+
+        <!-- RODAPÉ OBRIGATÓRIO PARA GOOGLE ADS -->
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="#">Gizlilik Politikası</a> | 
+                <a href="#">Kullanım Koşulları</a> | 
+                <a href="#">İletişim</a>          
+            </div>
+            <div class="disclaimer-text">
+                <p><strong>Yasal Uyarı (Disclaimer):</strong> Bu sayfa bir advertorial/reklam sayfasıdır. Burada bahsedilen ürün bir ilaç değildir. Herhangi bir hastalığı teşhis etmek, tedavi etmek, iyileştirmek veya önlemek amacıyla kullanılamaz. Sonuçlar kişiden kişiye değişiklik gösterebilir. Sağlık sorunlarınız için mutlaka bir doktora danışınız.</p>
+                <br>
+                <p>Google Ads politikalarına uygun olarak hazırlanmıştır. Bu site, ürünün resmi satıcısına yönlendirme yapan bağımsız bir tanıtım sayfasıdır.</p>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>
